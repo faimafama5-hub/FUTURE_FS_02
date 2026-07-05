@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client Lead Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="login">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <div class="brand-block">
+          <div class="brand-mark">CRM</div>
+          <h1>LeadFlow</h1>
+          <p>Modern client lead management for growing teams.</p>
+        </div>
+        <form id="loginForm" class="auth-form">
+          <h2>Sign in</h2>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="admin@example.com" required />
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="admin123" required />
+
+          <button type="submit">Login</button>
+          <p class="hint">Demo credentials: admin@example.com / admin123</p>
+          <p id="loginMessage" class="message" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

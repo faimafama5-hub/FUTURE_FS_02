@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | LeadFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="dashboard">
+    <div class="dashboard-shell">
+      <aside class="sidebar">
+        <div>
+          <div class="brand-mark">CRM</div>
+          <h2>LeadFlow</h2>
+          <p>Sales command center</p>
+        </div>
+        <nav>
+          <a class="active" href="#">Overview</a>
+          <a href="#">Leads</a>
+          <a href="#">Reports</a>
+          <a href="#">Settings</a>
+        </nav>
+        <button id="logoutBtn" class="ghost-btn">Logout</button>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Client Lead Management</p>
+            <h1>Welcome back</h1>
+          </div>
+          <button id="addLeadBtn" class="primary-btn">+ Add Lead</button>
+        </header>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <p>Total Leads</p>
+            <h3 id="totalLeads">0</h3>
+          </article>
+          <article class="stat-card accent-blue">
+            <p>New</p>
+            <h3 id="newLeads">0</h3>
+          </article>
+          <article class="stat-card accent-green">
+            <p>Qualified</p>
+            <h3 id="qualifiedLeads">0</h3>
+          </article>
+          <article class="stat-card accent-gold">
+            <p>Won</p>
+            <h3 id="wonLeads">0</h3>
+          </article>
+          <article class="stat-card accent-red">
+            <p>Lost</p>
+            <h3 id="lostLeads">0</h3>
+          </article>
+          <article class="stat-card accent-purple">
+            <p>Follow Up</p>
+            <h3 id="followUpLeads">0</h3>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Pipeline</p>
+              <h2>Lead Directory</h2>
+            </div>
+            <div class="toolbar">
+              <input id="searchInput" type="search" placeholder="Search by name, company, or email" />
+              <select id="statusFilter">
+                <option value="All">All Statuses</option>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Qualified">Qualified</option>
+                <option value="Proposal Sent">Proposal Sent</option>
+                <option value="Won">Won</option>
+                <option value="Lost">Lost</option>
+                <option value="Follow Up">Follow Up</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Company</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Status</th>
+                  <th>Source</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leadTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="modalTitle">Add Lead</h3>
+          <button id="closeModal" class="icon-btn" type="button">×</button>
+        </div>
+        <form id="leadForm" class="modal-form">
+          <input type="hidden" id="leadId" />
+          <div class="field-grid">
+            <label>
+              Name
+              <input id="name" name="name" required />
+            </label>
+            <label>
+              Company
+              <input id="company" name="company" required />
+            </label>
+            <label>
+              Email
+              <input id="emailField" name="email" type="email" required />
+            </label>
+            <label>
+              Phone
+              <input id="phone" name="phone" />
+            </label>
+            <label>
+              Status
+              <select id="status" name="status">
+                <option>New</option>
+                <option>Contacted</option>
+                <option>Qualified</option>
+                <option>Proposal Sent</option>
+                <option>Won</option>
+                <option>Lost</option>
+                <option>Follow Up</option>
+              </select>
+            </label>
+            <label>
+              Source
+              <input id="source" name="source" />
+            </label>
+          </div>
+          <label>
+            Notes
+            <textarea id="notes" name="notes" rows="3"></textarea>
+          </label>
+          <div class="modal-actions">
+            <button type="button" id="cancelBtn" class="ghost-btn">Cancel</button>
+            <button type="submit" class="primary-btn">Save Lead</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
